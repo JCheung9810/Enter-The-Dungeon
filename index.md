@@ -2,7 +2,22 @@
 layout: default
 title: Procedural Dungeon
 ---
+## About Me
 
+I'm a Computer Science student interested in software development, 
+problem-solving, and building interactive applications. I enjoy 
+working on projects that challenge me to design systems, debug 
+complex problems, and turn ideas into working software.
+
+This project gave me the opportunity to apply my programming 
+knowledge to a larger application, working with C++, game 
+architecture, procedural generation, and independent systems 
+that work together.
+
+- [GitHub](https://github.com/JCheung9810)
+- [LinkedIn](https://www.linkedin.com/in/jaden-cheung-702a6938b/)
+
+---
 # Procedural Dungeon
 
 A procedurally generated dungeon crawler built with C++ and Raylib.

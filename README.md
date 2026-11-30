@@ -26,6 +26,7 @@ A 1 player dungeon game where each playthrough features a uniquely generated dun
 - Black layer, change opacity over time when passed through door, 
 - Make door initially closed until walked through, door is not gate, gate locks player in, door is for exploration
 - Remove camera clamp, make camera positioned at some point between player and mouse
+- Boss health bar
   
 # Distant Features
 - Shop room
