@@ -360,8 +360,14 @@ void UpdatePlayer(Player& player, Dungeon& dungeon){
                     
                     if(usable.name == "FullHeartItem"){
                         player.health += 2;
+                        if(player.health > player.maxHealth){
+                            player.health = player.maxHealth;
+                        }
                     } else if(usable.name == "HalfHeartItem"){
                         player.health += 1;
+                        if(player.health > player.maxHealth){
+                            player.health = player.maxHealth;
+                        }
                     } else if(usable.name == "AmmoBoxItem"){
                         player.weapons[player.equippedWeaponIndex].currentAmmo = player.weapons[player.equippedWeaponIndex].maxAmmo;
                         player.weapons[player.equippedWeaponIndex].mag = player.weapons[player.equippedWeaponIndex].magSize;
