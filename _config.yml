@@ -1,0 +1,20 @@
+title: Procedural Dungeon
+description: A procedural dungeon crawler built with C++ and Raylib
+
+url: "https://jcheung9810.github.io"
+baseurl: "/Procedural-Dungeon-Game"
+
+theme: jekyll-theme-slate
+
+markdown: kramdown
+
+exclude:
+  - src/
+  - build/
+  - config/
+  - state/
+  - ldtkSaves/
+  - game.exe
+  - Makefile
+  - README.md
+  - .vscode/

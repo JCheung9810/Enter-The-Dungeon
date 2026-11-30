@@ -1,0 +1,15 @@
+# Jekyll generated website
+_site/
+
+# Bundler local configuration
+.bundle/
+
+# Bundler installed gems (if created locally)
+vendor/
+
+# Jekyll cache
+.jekyll-cache/
+.jekyll-metadata
+
+# Sass generated cache
+.sass-cache/
