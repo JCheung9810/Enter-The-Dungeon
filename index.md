@@ -25,43 +25,50 @@ Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the
 
 The project was developed in C++17 using Raylib, with a focus on building interconnected game systems, procedural generation, object management, and combat mechanics. Development involved designing and implementing the underlying systems that work together to create the overall gameplay experience.
 
-[View Source Code](https://github.com/JCheung9810/Procedural-Dungeon-Game)
+LDtk was used to create and organize the individual room layouts, allowing me to focus on implementing the systems responsible for dungeon generation, room management, and gameplay.
 
 ---
 
-## Gameplay Screenshots
-
----
-
-## Technical Implementation
-
----
-
-## Development Challenges
-
----
-
-## Core Features
+## Gameplay Features
 
 - Procedurally generated dungeon layouts
 - Room-based exploration
+- Simple enemy AI
 - Multiple enemy types
 - Wave-based combat
 - Weapon and projectile systems
 - Boss encounters
 - JSON-configurable game data
-- Map display
+- Interactive Map
+- Player movement and dashing
 
 ---
 
-## Technologies Used
+## Procedural Generation
 
-- C++17
-- Raylib
-- JSON
-- LDtk
+
+---
+
+## Enemy and Combat Systems
+
+
+---
+
+## Weapon and Item Systems
+
+
+---
+
+## Technical Implementation
+
+
+---
+
+## Development Challenges
+
 
 ---
 
 ## What I Learned
+
 
