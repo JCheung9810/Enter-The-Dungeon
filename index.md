@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Procedural Dungeon
+title: Enter The Dungeon
 ---
 ## About Me
 
@@ -18,17 +18,14 @@ that work together.
 - [LinkedIn](https://www.linkedin.com/in/jaden-cheung-702a6938b/)
 
 ---
-# Procedural Dungeon
-
-A procedurally generated dungeon crawler built with C++ and Raylib.
-
-[View Source Code](https://github.com/JCheung9810/Procedural-Dungeon-Game)
-
----
 
 ## About the Project
 
-Procedural Dungeon is a top-down dungeon crawler inspired by games like Enter the Gungeon. It features procedurally generated rooms, enemies, weapons, and combat.
+Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the Gungeon. It features procedurally generated rooms, enemies, weapons, and combat.
+
+This project was developed as a C++ game project, focusing on game systems, procedural generation, object management, and combat mechanics.
+
+[View Source Code](https://github.com/JCheung9810/Procedural-Dungeon-Game)
 
 ## Features
 
@@ -49,6 +46,3 @@ Procedural Dungeon is a top-down dungeon crawler inspired by games like Enter th
 
 ---
 
-## Development
-
-This project was developed as a C++ game project, focusing on game systems, procedural generation, object management, and combat mechanics.
