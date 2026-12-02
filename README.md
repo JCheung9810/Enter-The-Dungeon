@@ -23,12 +23,13 @@ A 1 player dungeon game where each playthrough features a uniquely generated dun
 - Room clear rewards
 
 # To Do Priority List (Highest to Lowest)
+
+  
+# Distant Features
 - Black layer, change opacity over time when passed through door, 
 - Make door initially closed until walked through, door is not gate, gate locks player in, door is for exploration
 - Remove camera clamp, make camera positioned at some point between player and mouse
 - Boss health bar
-  
-# Distant Features
 - Shop room
 - Reload mouse cursor
 - Reload bar above head
@@ -46,4 +47,3 @@ A 1 player dungeon game where each playthrough features a uniquely generated dun
 # Notes to Self
 - Build special spawn chance and caps into dungeon.json
 - Make usable json
-- Make chest drop weapons
