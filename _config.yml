@@ -2,7 +2,7 @@ title: Enter The Dungeon
 description: A procedural dungeon crawler built with C++ and Raylib
 
 url: "https://jcheung9810.github.io"
-baseurl: "/Procedural-Dungeon-Game"
+baseurl: "/Enter-The-Dungeon"
 
 theme: jekyll-theme-midnight
 

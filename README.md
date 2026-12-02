@@ -1,5 +1,5 @@
 # Enter The Dungeon
-Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the Gungeon. It features procedurally generated rooms, enemies, weapons, and combat.
+Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the Gungeon. Players fight their way through increasingly difficult dungeon floors, encountering different enemies, discovering weapons, and facing a challenging boss at the end of each floor. Each run features procedurally generated dungeon layouts, creating a different exploration and combat experience.
 
 # Implemented Features
 - Random dungeon generation
