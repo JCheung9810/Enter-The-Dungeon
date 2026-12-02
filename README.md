@@ -1,5 +1,5 @@
-# Procedural-Dungeon-Game
-A 1 player dungeon game where each playthrough features a uniquely generated dungeon. The player will be able to explore the dungeon, fight AI-controlled enemies, and progress through increasingly challenging areas.
+# Enter The Dungeon
+Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the Gungeon. It features procedurally generated rooms, enemies, weapons, and combat.
 
 # Implemented Features
 - Random dungeon generation
