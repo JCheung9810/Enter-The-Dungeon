@@ -29,23 +29,33 @@ LDtk was used to create and organize the individual room layouts, allowing me to
 
 ---
 
-## Gameplay Features
-
-- Procedurally generated dungeon layouts
-- Room-based exploration
-- Simple enemy AI
-- Multiple enemy types
-- Wave-based combat
-- Weapon and projectile systems
-- Boss encounters
-- JSON-configurable game data
-- Interactive Map
-- Player movement and dashing
-
----
-
 ## Procedural Generation
 
+This system forms the foundation of the game's level structure. The algorithm generates rooms alongside corresponding placeholder rooms, which represent potential locations where additional rooms can be placed. After placing a room, the algorithm checks for placeholders that overlap existing rooms and removes invalid placements, preventing rooms from generating on top of one another.
+
+The generation process uses Manhattan distance to prioritize closer available placeholders, measuring distance through horizontal and vertical movement rather than diagonal distance. This helps maintain a more balanced dungeon layout by expanding outward from the existing structure.
+
+Room types are selected using configurable probabilities, which can be adjusted depending on the floor. This allows the composition of the dungeon to vary between floors. The general room configurations include:
+
+- Straight Ways
+
+- Two-Way Splits (Turns)
+
+- Three-Way Splits
+
+- Four-Way Splits
+
+Room generation continues until a specified maximum room limit is reached. Once this limit is reached, the algorithm selects the furthest available placeholder to determine the boss room entrance. A boss room, which is three times the size of a standard room, is then placed and connected to the dungeon.
+
+The room limit accounts for special rooms as well as normally generated rooms. This includes the Spawn Room, Boss Room Entrance, Boss Room, and End Room (the exit).
+
+## Room Design with LDtk
+
+Individual rooms are designed using LDtk, a level editor. This allows me to visually construct room layouts, position walls, and create visual elements without having to manually hardcode their positions and dimensions.
+
+LDtk exports level data in JSON format, which the game reads and processes to construct the rooms. It also supports custom objects and additional data that can be accessed by the game, allowing room-specific information to be defined directly within the editor.
+
+Another advantage of using LDtk is the ability to create multiple themes and variations for each room type. This increases the variety of generated dungeons without requiring entirely new room-generation logic.
 
 ---
 
