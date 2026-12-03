@@ -133,7 +133,7 @@ Vector2 KnockbackHandler(Enemy& enemy){
     //Calculate ease
     //1 = start of ease, 0 = end of ease (decay)
     float easeT = (enemy.stunDuration / enemy.stunTime);
-    //Quint decay
+    //Cubic decay
     float easeOutput = easeT * easeT * easeT;
     Vector2 knockbackInitialVelocity = Vector2Scale(enemy.knockbackDirection, enemy.knockbackForce);
     Vector2 knockbackFinalVelocity = Vector2Scale(knockbackInitialVelocity, easeOutput);

@@ -40,6 +40,8 @@ Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the
 - Door animation
 - Lobby/main menu
 - Better projectile hitbox (for guns that dont shoot circular projectiles)
+- Enemy attack patterns
+- Enemy line of sight
 - Advanced enemy AI (path finding)
 - Free placed rooms instead of grid
 - Different sized rooms
