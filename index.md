@@ -29,7 +29,9 @@ LDtk was used to create and organize the individual room layouts, allowing me to
 
 ---
 
-## Procedural Generation
+## Dungeon
+
+### Procedural Generation
 
 This system forms the foundation of the game's level structure. The algorithm generates rooms alongside corresponding placeholder rooms, which represent potential locations where additional rooms can be placed. After placing a room, the algorithm checks for placeholders that overlap existing rooms and removes invalid placements, preventing rooms from generating on top of one another.
 
@@ -49,7 +51,7 @@ Room generation continues until a specified maximum room limit is reached. Once 
 
 The room limit accounts for special rooms as well as normally generated rooms. This includes the Spawn Room, Boss Room Entrance, Boss Room, and End Room (the exit).
 
-## Room Design with LDtk
+### Room Design with LDtk
 
 Individual rooms are designed using LDtk, a level editor. This allows me to visually construct room layouts, position walls, and create visual elements without having to manually hardcode their positions and dimensions.
 
@@ -59,12 +61,26 @@ Another advantage of using LDtk is the ability to create multiple themes and var
 
 ---
 
-## Enemy and Combat Systems
+## Combat
+
+### Enemy AI
+
+### Enemy Spawning
+
+### Projectile System
+
+### Damage and Knockback
 
 
 ---
 
-## Weapon and Item Systems
+## Weapons and Items
+
+### Weapon Management
+
+### Weapon Configuration
+
+### Item Interactions
 
 
 ---
