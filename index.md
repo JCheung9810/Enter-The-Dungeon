@@ -119,17 +119,33 @@ Rather than applying constant movement, knockback follows a decaying cubic funct
 
 ## Weapons and Items
 
+### Weapon Configuration
+
+The weapon system is primarily driven by weapon JSON configurations. This information includes the name, type, textures, number of frames, size, audio, ammo, fire rates, fire modes, reload information, bullet spread, knockback force, and projectile information, such as damage and spawn positioning. These configurations allow for a multitude of possible weapons with relatively simple changes to the JSON files. There are separate configurations for player and enemy weapons to account for balancing differences and redundant information, such as HUD textures that are only necessary for player weapons.
+
+Bullet spread is a unique configuration that allows bullets to deviate from their intended trajectory. For example, a bullet spread value of 5.0 allows a projectile to deviate by up to 5 degrees in either direction from its intended trajectory. This deviation originates from the barrel of the weapon, as specified by its projectile information.
+
+This bullet spread configuration also affects weapons that fire multiple projectiles simultaneously, but in a different way. For example, both the player and enemy shotguns use a consistent projectile pattern rather than random deviations. The projectiles are evenly distributed across the specified bullet spread angle.
+
 ### Weapon Management
 
-### Weapon Configuration
+Players can hold up to 4 weapons by default, while enemies can only hold 1. Players can switch between their weapons, fire each according to its own configuration, and reload them individually. When a player attempts to pick up a weapon without having an available slot, they instead swap it with one of their currently held weapons. Weapon data is preserved during this process, meaning that ammunition counts and other weapon-specific information are retained when weapons are swapped.
+
+The weapon management system retrieves weapons from the data loaded when the program first started. Rather than loading the JSON file every time a weapon is acquired, it performs a lookup using the weapon's name and returns the corresponding preloaded weapon data.
 
 ### Item Interactions
 
+Currently, the only items that can appear are weapons, health items, and ammunition items.
 
----
+As mentioned previously, weapons retain their individual data when swapped with ground weapons. When a weapon is picked up without swapping, the ground weapon is removed from the game.
 
-## Technical Implementation
+The health items consist of half-heart and full-heart pickups. Both restore a specified amount of health but cannot restore the player beyond their maximum health. These items only appear as room-clear rewards or at boss entrances.
 
+The ammunition items consist of the ammo box and spread ammo box. The ammo box (green) completely refills the ammunition of the currently equipped weapon. The spread ammo box (red) instead refills 50% of the currently equipped weapon's ammunition while also restoring 20% of the ammunition for all other weapons.
+
+Although not technically an item, the staircase is another interactable object worth mentioning. It can only be found in the End Room, which becomes accessible after defeating the floor's boss. Interacting with the staircase takes the player to the next floor, regenerating the dungeon while increasing the maximum number of generated rooms by 2. Once the new dungeon is generated, rooms are assigned enemies using the updated enemy weights specified in the dungeon JSON configuration.
+
+All interactable objects display a white glowing outline when the player is within interaction range. This provides visual feedback to indicate which objects the player can interact with.
 
 ---
 
