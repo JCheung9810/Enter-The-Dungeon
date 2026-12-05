@@ -2,11 +2,12 @@
 layout: default
 title: Enter The Dungeon
 ---
+
 ## About Me
 
-Hi, my name is Jaden Cheung and I'm currently pursuing a degree in Computer Science, with a particular interest in software engineering and developing practical applications. I enjoy working on projects that challenge me to design systems, debug complex problems, and turn ideas into working software.
+Hi, my name is Jaden Cheung, and I'm currently pursuing a degree in Computer Science, with a particular interest in software engineering and developing practical applications. I enjoy working on projects that challenge me to design systems, debug complex problems, and turn ideas into working software.
 
-This project gave me the opportunity to apply my programming knowledge to a larger application, working with C++, game architecture, procedural generation, and independent systems that work together.
+This project gave me the opportunity to apply my programming knowledge to a larger application, working with C++, game architecture, procedural generation, and interconnected systems.
 
 - [GitHub](https://github.com/JCheung9810)
 - [LinkedIn](https://www.linkedin.com/in/jaden-cheung-702a6938b/)
@@ -17,9 +18,9 @@ This project gave me the opportunity to apply my programming knowledge to a larg
 
 Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the Gungeon. Players fight their way through increasingly difficult dungeon floors, encountering different enemies, discovering weapons, and facing a challenging boss at the end of each floor. Each run features procedurally generated dungeon layouts, creating a different exploration and combat experience.
 
-The project was developed in C++17 using Raylib, with a focus on building interconnected game systems, procedural generation, object management, and combat mechanics. Development involved designing and implementing the underlying systems that work together to create the overall gameplay experience.
+The project was developed in C++17 using Raylib, with a focus on building interconnected game systems, procedural generation, object management, and combat mechanics. Development involved designing and implementing the individual systems that work together to create the overall gameplay experience.
 
-LDtk was used to create and organize the individual room layouts, allowing me to focus on implementing the systems responsible for dungeon generation, room management, and gameplay.
+LDtk was used to create and organize individual room layouts, allowing me to focus on implementing the systems responsible for dungeon generation, room management, and gameplay.
 
 ### Technologies Used
 
@@ -35,23 +36,20 @@ LDtk was used to create and organize the individual room layouts, allowing me to
 
 ### Procedural Generation
 
-This system forms the foundation of the game's level structure. The algorithm generates rooms alongside corresponding placeholder rooms, which represent potential locations where additional rooms can be placed. After placing a room, the algorithm checks for placeholders that overlap existing rooms and removes invalid placements, preventing rooms from generating on top of one another.
+This system forms the foundation of the game's level structure. The algorithm generates rooms alongside corresponding placeholder rooms, which represent potential locations for additional rooms. After placing a room, the algorithm checks for placeholders that overlap existing rooms and removes invalid placements, preventing rooms from generating on top of one another.
 
 The generation process uses Manhattan distance to prioritize closer available placeholders, measuring distance through horizontal and vertical movement rather than diagonal distance. This helps maintain a more balanced dungeon layout by expanding outward from the existing structure.
 
-Room types are selected using configurable probabilities, which can be adjusted depending on the floor. This allows the composition of the dungeon to vary between floors. The general room configurations include:
+Room types are selected using configurable probabilities that can be adjusted depending on the floor. This allows the composition of each dungeon to vary between floors. The general room configurations include:
 
 - Straight Ways
-
 - Two-Way Splits (Turns)
-
 - Three-Way Splits
-
 - Four-Way Splits
 
 Room generation continues until a specified maximum room limit is reached. Once this limit is reached, the algorithm selects the furthest available placeholder to determine the boss room entrance. A boss room, which is three times the size of a standard room, is then placed and connected to the dungeon.
 
-The room limit accounts for special rooms as well as normally generated rooms. This includes the Spawn Room, Boss Room Entrance, Boss Room, and End Room (the exit).
+The room limit accounts for special rooms as well as normally generated rooms. These include the Spawn Room, Boss Room Entrance, Boss Room, and End Room (the exit).
 
 ### Room Design with LDtk
 
@@ -69,7 +67,7 @@ Another advantage of using LDtk is the ability to create multiple themes and var
 
 Enemy AI was intentionally kept relatively simple to stay within the scope of the project. There are two primary enemy behaviors: ranged and melee.
 
-Ranged enemies attempt to maintain a preferred distance from the player. If the player moves outside this range, the enemy adjusts its position to return to its preferred distance. However, ranged enemies continue attacking at their configured attack rate regardless of the player's distance.
+Ranged enemies attempt to maintain a preferred distance from the player. If the player moves outside this range, the enemy adjusts its position to return to its preferred distance. However, ranged enemies continue attacking at their configured rate regardless of the player's distance.
 
 Melee enemies instead move directly toward the player and attack once they are within a specified range.
 
@@ -79,23 +77,23 @@ Both enemy types have a configurable intelligence value that determines their ab
 
 Enemy properties and configuration are managed through JSON files. Each enemy has its own set of attributes, including health, movement speed, intelligence, weapon, size, minimum and maximum range, and texture information such as texture paths and animation frame counts.
 
-This data is loaded once when the program starts and stored for reference whenever a new enemy is created. Separating enemy configuration from the spawning and behavior logic makes it easier to introduce new enemy types or modify existing ones without changing the underlying systems.
+This data is loaded once when the program starts and stored for reference whenever a new enemy is created. Separating enemy configuration from spawning and behavior logic makes it easier to introduce new enemy types or modify existing ones without changing the underlying systems.
 
 Floor-specific enemy selection is also managed through JSON. Each floor defines which enemies can appear and assigns spawn weights to determine their likelihood of being selected.
 
-When a room is added, the game checks how many enemy spawn points are available and randomly determines the number of enemies to spawn, using the minimum and maximum enemy counts defined in the dungeon configuration. The spawning system then selects enemies using their assigned spawn weights and creates the corresponding enemies for the room.
+When a room is added, the game checks how many enemy spawn points are available and randomly determines the number of enemies to spawn using the minimum and maximum enemy counts defined in the dungeon configuration. The spawning system then selects enemies based on their assigned weights and creates the corresponding enemies for the room.
 
-Multiple enemies can be assigned to a single spawn point when the number of enemies exceeds the available spawn points. The system distributes enemies across the available points to keep their numbers relatively balanced. Rather than spawning all enemies simultaneously, they are introduced in waves, allowing the player to deal with groups of enemies over the course of the encounter.
+Multiple enemies can be assigned to a single spawn point when the number of enemies exceeds the available spawn points. The system distributes enemies across the available points to keep their numbers relatively balanced. Rather than spawning all enemies simultaneously, they are introduced in waves, allowing the player to deal with groups of enemies over the course of an encounter.
 
 ### Projectile System
 
-Projectiles use a simple square-shaped hitbox for collision detection. A more advanced hitbox system could be implemented in the future, but the simpler approach was sufficient for the scope and requirements of this project.
+Projectiles use simple square-shaped hitboxes for collision detection. Although a more advanced hitbox system could be implemented in the future, this approach was sufficient for the scope and requirements of the project.
 
 Projectile properties are controlled by the weapon that fires them. For example, each weapon defines properties such as projectile speed, size, texture, and starting position offsets. This allows different weapons to produce projectiles with different characteristics without requiring separate projectile logic for each weapon.
 
 Once fired, a projectile continues moving until it collides with an object that supports projectile collision. These objects include players, enemies, walls, and certain environmental objects. Projectiles also have a limited lifespan to prevent them from remaining in the game indefinitely if they do not collide with anything.
 
-Because walls are vertically projected to create the game's 2.5D appearance, their visual position does not always correspond directly to their collision area. To account for this, projectile collision is adjusted so that shots can pass through the lower portion of a wall and register collisions closer to its visual center. This helps make projectile impacts appear more consistent with the wall's rendered position.
+Because walls are vertically projected to create the game's 2.5D appearance, their visual positions do not always correspond directly to their collision areas. To account for this, projectile collision is adjusted so that shots can pass through the lower portion of a wall and register collisions closer to its visual center. This helps make projectile impacts appear more consistent with the rendered walls.
 
 Each projectile is also assigned a team based on who fired it. This prevents players and enemies from damaging themselves or other members of their own team.
 
@@ -105,7 +103,7 @@ The damage an enemy or player takes is determined by the projectile that hits th
 
 When an enemy is hit, the projectile is destroyed to prevent it from passing through and hitting multiple entities. Projectile penetration could potentially be added as a feature in the future.
 
-When the player is hit, damage is applied and the player receives a brief period of I-Frames (Invincibility Frames). This prevents multiple consecutive hits in a short period, which could otherwise be game-ending, and gives the player a moment to escape danger. The player also visually blinks during this period to indicate that they are temporarily invulnerable.
+When the player is hit, damage is applied and the player receives a brief period of I-Frames (Invincibility Frames). This prevents multiple consecutive hits in a short period, which could otherwise be game-ending, and gives the player a moment to escape danger. The player also visually blinks during this period to indicate temporary invulnerability.
 
 The player can also dash or roll through projectiles, granting I-Frames during the first half of the dash duration. However, the player becomes vulnerable again during the second half. This prevents the dash from being abused as a completely risk-free escape mechanic. Additionally, the player is locked into the dash animation and cannot move or cancel the action until it finishes. This makes the ability rewarding when timed correctly, but potentially punishing when used carelessly.
 
@@ -113,7 +111,7 @@ When an enemy is hit, a knockback effect is applied. The knockback force is dete
 
 During the knockback effect, the enemy switches to a dedicated knockback animation state. This state initially flashes the enemy white to visually indicate that it has been struck, followed by a pushback animation that accompanies the knockback movement.
 
-Rather than applying constant movement, knockback follows a decaying cubic function. Enemies initially receive the full knockback force, but gradually slow down over time as the effect decays, simulating friction. Once the knockback effect finishes, the enemy resumes its normal behavior.
+Rather than applying constant movement, knockback follows a decaying cubic function. Enemies initially receive the full knockback force but gradually slow down as the effect decays, simulating friction. Once the effect finishes, the enemy resumes its normal behavior.
 
 ---
 
@@ -121,17 +119,19 @@ Rather than applying constant movement, knockback follows a decaying cubic funct
 
 ### Weapon Configuration
 
-The weapon system is primarily driven by weapon JSON configurations. This information includes the name, type, textures, number of frames, size, audio, ammo, fire rates, fire modes, reload information, bullet spread, knockback force, and projectile information, such as damage and spawn positioning. These configurations allow for a multitude of possible weapons with relatively simple changes to the JSON files. There are separate configurations for player and enemy weapons to account for balancing differences and redundant information, such as HUD textures that are only necessary for player weapons.
+The weapon system is primarily driven by JSON configurations. Each configuration contains information such as the weapon's name, type, textures, number of frames, size, audio, ammunition, fire rates, fire modes, reload information, bullet spread, knockback force, and projectile properties such as damage and spawn positioning.
 
-Bullet spread is a unique configuration that allows bullets to deviate from their intended trajectory. For example, a bullet spread value of 5.0 allows a projectile to deviate by up to 5 degrees in either direction from its intended trajectory. This deviation originates from the barrel of the weapon, as specified by its projectile information.
+These configurations allow for a wide variety of weapons to be created through relatively simple changes to the JSON files. Separate configurations are maintained for player and enemy weapons to account for balancing differences and redundant information, such as HUD textures that are only necessary for player weapons.
 
-This bullet spread configuration also affects weapons that fire multiple projectiles simultaneously, but in a different way. For example, both the player and enemy shotguns use a consistent projectile pattern rather than random deviations. The projectiles are evenly distributed across the specified bullet spread angle.
+Bullet spread is a configurable property that allows projectiles to deviate from their intended trajectory. For example, a bullet spread value of 5.0 allows a projectile to deviate by up to 5 degrees in either direction from its intended trajectory. This deviation originates from the weapon's barrel, as specified by its projectile information.
+
+This configuration also affects weapons that fire multiple projectiles simultaneously, but in a different way. For example, both the player and enemy shotguns use a consistent projectile pattern rather than random deviations. Their projectiles are evenly distributed across the specified spread angle.
 
 ### Weapon Management
 
-Players can hold up to 4 weapons by default, while enemies can only hold 1. Players can switch between their weapons, fire each according to its own configuration, and reload them individually. When a player attempts to pick up a weapon without having an available slot, they instead swap it with one of their currently held weapons. Weapon data is preserved during this process, meaning that ammunition counts and other weapon-specific information are retained when weapons are swapped.
+Players can hold up to four weapons by default, while enemies can only hold one. Players can switch between their weapons, fire each according to its own configuration, and reload them individually. When a player attempts to pick up a weapon without having an available slot, they instead swap it with one of their currently held weapons. Weapon data is preserved during this process, meaning ammunition counts and other weapon-specific information are retained when weapons are swapped.
 
-The weapon management system retrieves weapons from the data loaded when the program first started. Rather than loading the JSON file every time a weapon is acquired, it performs a lookup using the weapon's name and returns the corresponding preloaded weapon data.
+The weapon management system retrieves weapons from the data loaded when the program first starts. Rather than loading the JSON file every time a weapon is acquired, it performs a lookup using the weapon's name and returns the corresponding preloaded weapon data.
 
 ### Item Interactions
 
@@ -139,11 +139,11 @@ Currently, the only items that can appear are weapons, health items, and ammunit
 
 As mentioned previously, weapons retain their individual data when swapped with ground weapons. When a weapon is picked up without swapping, the ground weapon is removed from the game.
 
-The health items consist of half-heart and full-heart pickups. Both restore a specified amount of health but cannot restore the player beyond their maximum health. These items only appear as room-clear rewards or at boss entrances.
+The health items consist of half-heart and full-heart pickups. Both restore a specified amount of health but cannot restore the player beyond their maximum health. These items only appear as room-clear rewards or at the boss entrance.
 
 The ammunition items consist of the ammo box and spread ammo box. The ammo box (green) completely refills the ammunition of the currently equipped weapon. The spread ammo box (red) instead refills 50% of the currently equipped weapon's ammunition while also restoring 20% of the ammunition for all other weapons.
 
-Although not technically an item, the staircase is another interactable object worth mentioning. It can only be found in the End Room, which becomes accessible after defeating the floor's boss. Interacting with the staircase takes the player to the next floor, regenerating the dungeon while increasing the maximum number of generated rooms by 2. Once the new dungeon is generated, rooms are assigned enemies using the updated enemy weights specified in the dungeon JSON configuration.
+Although not technically an item, the staircase is another interactable object worth mentioning. It can only be found in the End Room, which becomes accessible after defeating the floor's boss. Interacting with the staircase takes the player to the next floor, regenerating the dungeon while increasing the maximum number of generated rooms by two. Once the new dungeon is generated, rooms are assigned enemies using the updated enemy weights specified in the dungeon JSON configuration.
 
 All interactable objects display a white glowing outline when the player is within interaction range. This provides visual feedback to indicate which objects the player can interact with.
 
@@ -151,9 +151,28 @@ All interactable objects display a white glowing outline when the player is with
 
 ## Development Challenges
 
+One of the most challenging parts of this project was implementing dungeon generation. Initially, rooms would generate, but their connections did not always fit together logically, eventually resulting in invalid dungeon layouts. Since generation occurs at the start of the program, it was difficult to visually trace the problem. Instead, I had to step through the algorithm and examine how rooms and their connections were being generated.
+
+Another challenge was handling unused doorways and creating proper dead ends. Even when a room with four possible doorways is generated, not all four directions will necessarily connect to another room. This could not be solved simply by placing a wall over the unused doorway, since rooms can have different shapes and layouts.
+
+Instead, the dungeon generation system checks each room's valid connection directions and selects a compatible room layout with the unused doorways closed off. This means the final layout of a room can differ from its initially selected room type, allowing the dungeon to maintain valid connections while preventing unwanted openings.
+
+Combat introduced a different set of challenges, particularly when implementing enemy knockback. The basic concept was straightforward: when an enemy is hit, it becomes temporarily stunned and is pushed away. However, I wanted the effect to feel more natural rather than having enemies move backward at a constant speed. To achieve this, I implemented an easing function that gradually reduces the knockback force over time, creating a more convincing sense of impact and friction.
+
+I also wanted each weapon to have a distinct impact, so the knockback force is configurable through weapon data. This allows different weapons to produce different levels of knockback rather than applying the same force to every enemy. In addition to the movement itself, I had to incorporate a dedicated animation state for enemies while they are being knocked back. Coordinating the movement, stun behavior, and animation made this more involved than simply pushing an enemy away when hit.
+
+Another challenge involved determining how projectile collision should behave when shots approached walls from different angles. Although collision itself was controlled through a boolean property assigned to LDtk objects, deciding how projectiles should interact with the lower half of walls required some experimentation.
+
+I considered three different approaches: allowing projectiles to pass through the lower half of walls regardless of direction, allowing them to pass through only when fired from below the wall, or preventing them from entering the lower half from the side. Ultimately, allowing both players and enemies to shoot through the lower half of walls regardless of their firing direction provided the most balanced and consistent gameplay. This also helped avoid situations where projectile behavior felt unnecessarily restrictive depending on the angle of a shot.
 
 ---
 
 ## What I Learned
 
+Developing Enter The Dungeon gave me valuable experience designing and building a larger application with multiple interconnected systems. One of the biggest things I learned was the importance of separating responsibilities within a program. As the project grew, systems such as enemy behavior, weapon management, projectile handling, and dungeon generation became increasingly dependent on one another. Keeping these systems organized made it easier to modify individual features without having to rewrite large portions of the code.
 
+I also gained a better understanding of data-driven development. Using JSON to configure weapons, enemies, and dungeon generation allowed me to separate game content from the underlying implementation. This made balancing and expanding the game much easier, since many changes could be made through configuration files rather than modifying the C++ code.
+
+Another important takeaway was learning how to approach debugging more systematically. Not every problem had an obvious cause, particularly when multiple systems interacted or when procedural generation produced inconsistent results. I became more comfortable tracing program execution, examining how data changed over time, and breaking larger problems into smaller ones that were easier to investigate.
+
+Finally, this project gave me practical experience working with external libraries and development tools. Using Raylib, LDtk, and nlohmann/json helped me understand how different tools can be integrated into a larger software project. Overall, this experience strengthened my understanding of software design, problem-solving, and the development process involved in building a complete application.
