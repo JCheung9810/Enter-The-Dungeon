@@ -122,15 +122,9 @@ During the knockback effect, the enemy switches to a dedicated knockback animati
 
 Rather than applying constant movement, knockback follows a decaying cubic function. Enemies initially receive the full knockback force but gradually slow down as the effect decays, simulating friction. Once the effect finishes, the enemy resumes its normal behavior.
 
-<video width="100%" controls preload="metadata">
-  <source src="assets/images/BossRoomDemo_Converted.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<img src="assets/images/BossRoomDemo.gif" alt="Boss Room Demo" width="100%">
 
-<video width="100%" controls preload="metadata">
-  <source src="assets/images/CombatDemo_Converted.mp4" type="video/mp4">
-  Your browser does not support the video tag.
-</video>
+<img src="assets/images/CombatDemo.gif" alt="Combat Demo" width="100%">
 
 ---
 
