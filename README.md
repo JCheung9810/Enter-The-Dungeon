@@ -23,11 +23,11 @@ Enter The Dungeon is a top-down dungeon crawler inspired by games like Enter the
 - Room clear rewards
 
 # To Do Priority List (Highest to Lowest)
-- Make camera positioned at some point between player and mouse
   
 # Distant Features
 - Black layer, change opacity over time when passed through door, 
 - Make door initially closed until walked through, door is not gate, gate locks player in, door is for exploration
+- Make camera positioned at some point between player and mouse
 - Remove camera clamp after hidden layer created
 - Boss health bar
 - Shop room

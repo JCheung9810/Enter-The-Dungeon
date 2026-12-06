@@ -30,6 +30,8 @@ LDtk was used to create and organize individual room layouts, allowing me to foc
 - nlohmann/json
 - Git/GitHub
 
+<img src="assets/images/MainDemo.png" alt="main demo picture" width="800">
+
 ---
 
 ## Dungeon
@@ -51,6 +53,11 @@ Room generation continues until a specified maximum room limit is reached. Once 
 
 The room limit accounts for special rooms as well as normally generated rooms. These include the Spawn Room, Boss Room Entrance, Boss Room, and End Room (the exit).
 
+<img src="assets/images/LDtkRoom1.png" alt="room example 1" width="400">
+<img src="assets/images/LDtkRoom2.png" alt="room example 2" width="400">
+
+<img src="assets/images/MapDemo.png" alt="map picture" width="400">
+
 ### Room Design with LDtk
 
 Individual rooms are designed using LDtk, a level editor. This allows me to visually construct room layouts, position walls, and create visual elements without having to manually hardcode their positions and dimensions.
@@ -58,6 +65,8 @@ Individual rooms are designed using LDtk, a level editor. This allows me to visu
 LDtk exports level data in JSON format, which the game reads and processes to construct the rooms. It also supports custom objects and additional data that can be accessed by the game, allowing room-specific information to be defined directly within the editor.
 
 Another advantage of using LDtk is the ability to create multiple themes and variations for each room type. This increases the variety of generated dungeons without requiring entirely new room-generation logic.
+
+<img src="assets/images/dungeonTileset.png" alt="tileset" width="600">
 
 ---
 
@@ -113,6 +122,16 @@ During the knockback effect, the enemy switches to a dedicated knockback animati
 
 Rather than applying constant movement, knockback follows a decaying cubic function. Enemies initially receive the full knockback force but gradually slow down as the effect decays, simulating friction. Once the effect finishes, the enemy resumes its normal behavior.
 
+<video width="100%" controls preload="metadata">
+  <source src="assets/images/BossRoomDemo_Converted.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+<video width="100%" controls preload="metadata">
+  <source src="assets/images/CombatDemo_Converted.mp4" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
 ---
 
 ## Weapons and Items
@@ -126,6 +145,10 @@ These configurations allow for a wide variety of weapons to be created through r
 Bullet spread is a configurable property that allows projectiles to deviate from their intended trajectory. For example, a bullet spread value of 5.0 allows a projectile to deviate by up to 5 degrees in either direction from its intended trajectory. This deviation originates from the weapon's barrel, as specified by its projectile information.
 
 This configuration also affects weapons that fire multiple projectiles simultaneously, but in a different way. For example, both the player and enemy shotguns use a consistent projectile pattern rather than random deviations. Their projectiles are evenly distributed across the specified spread angle.
+
+<img src="assets/images/DoubleBarrelHud.png" alt="shotgun picture" width="200">
+<img src="assets/images/UziHud.png" alt="smg picture" width="200">
+<img src="assets/images/PistolHud.png" alt="pistol picture" width="200">
 
 ### Weapon Management
 
@@ -146,6 +169,17 @@ The ammunition items consist of the ammo box and spread ammo box. The ammo box (
 Although not technically an item, the staircase is another interactable object worth mentioning. It can only be found in the End Room, which becomes accessible after defeating the floor's boss. Interacting with the staircase takes the player to the next floor, regenerating the dungeon while increasing the maximum number of generated rooms by two. Once the new dungeon is generated, rooms are assigned enemies using the updated enemy weights specified in the dungeon JSON configuration.
 
 All interactable objects display a white glowing outline when the player is within interaction range. This provides visual feedback to indicate which objects the player can interact with.
+
+<img src="assets/images/FullHeartItem.png" alt="full heart spritesheet" width="640">
+<img src="assets/images/HalfHeartItem.png" alt="half heart spritesheet" width="640">
+<img src="assets/images/AmmoBoxItem.png" alt="ammo box spritesheet" width="640">
+<img src="assets/images/SpreadAmmoBoxItem.png" alt="spread ammo box spritesheet" width="640">
+<img src="assets/images/Chest.png" alt="chest spritesheet" width="240">
+<img src="assets/images/Staircase.png" alt="staircase spritesheet" width="120">
+
+<img src="assets/images/ChestDemo1.png" alt="in game chest picture 1" width="350">
+<img src="assets/images/ChestDemo2.png" alt="in game chest picture 2" width="350">
+<img src="assets/images/ItemDemo1.png" alt="in game item picture 1" width="350">
 
 ---
 
