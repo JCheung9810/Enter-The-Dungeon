@@ -38,6 +38,23 @@ The project includes preconfigured VS Code settings for IntelliSense, building, 
 
 To build and launch the game with the debugger, open the project in Visual Studio Code and press `F5`. This automatically runs the Makefile through the configured build task before launching the game using GDB.
 
+# Controls
+- W/A/S/D: Walk
+- Left Click: Shoot
+- R: Reload
+- E/Q: Switch Weapons
+- F: Interact
+- Space: Roll/Dodge
+
+## Dev Controls
+- 4: Toggle Room Information
+- 5: Toggle Player Movement Hitbox Vision
+- 6: Toggle Player/Enemy Hurtbox Vision
+- 7: Toggle Speed Boost
+- 8: Toggle Camera Lock (Scroll Wheel to Zoom)
+- 9: Toggle Wall Collision
+- 0: Regenerate Dungeon
+
 # Implemented Features
 
 ## Procedural Generation
