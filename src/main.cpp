@@ -63,7 +63,7 @@ int main(void){
 
     LoadEnemyData(enemyData);
     
-    AddEnemy(enemies, enemyData, "Dummy God", Vector2{300, -300});
+    //AddEnemy(enemies, enemyData, "Dummy God", Vector2{300, -300});
     
     //Camera
     Camera2D camera = {};

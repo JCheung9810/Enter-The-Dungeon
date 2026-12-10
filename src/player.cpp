@@ -90,11 +90,11 @@ void InitializePlayer(Player& player){
         player.dashTimer = 0.0f;
         player.dashCDTimer = 0.0f;
 
-        player.maxWeapons = 4;
+        player.maxWeapons = 2;
         player.weapons.push_back(LoadWeapon("Pistol"));
-        player.weapons.push_back(LoadWeapon("Uzi"));
-        player.weapons.push_back(LoadWeapon("Double Barrel"));
-        player.weapons.push_back(LoadWeapon("Dev Gun"));
+        //player.weapons.push_back(LoadWeapon("Uzi"));
+        //player.weapons.push_back(LoadWeapon("Double Barrel"));
+        //player.weapons.push_back(LoadWeapon("Dev Gun"));
 
     }
     catch (const exception& e) {
@@ -430,6 +430,8 @@ void UpdatePlayer(Player& player, Dungeon& dungeon){
                     } else {
                         //If not full, add
                         player.weapons.push_back(LoadWeapon(usable.name.c_str()));
+                        usable.visible = false;
+                        player.equippedWeaponIndex = (int)player.weapons.size() - 1;
                     }
                     usable.active = false;
                 } else if(usable.type == "Chest"){
